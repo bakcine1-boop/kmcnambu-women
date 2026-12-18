@@ -6,6 +6,7 @@
   --brass:#7A3554; --brass-2:#E0B7C6; --seal:#7A3554;
   --jaju:#7A3554; --chija:#C99A3E; --jjok:#3F5A72; --pink:#E3C2C3; --mumyeong:#EFE6D6; --ssuk:#6E7A57;
   --line:rgba(30,21,25,.14); --line-n:rgba(242,235,228,.16);
+  --serif:"Song Myung","Noto Serif KR",serif;
 }
 .nav.solid{background:rgba(244,239,230,.93)}
 .nav.dark{background:rgba(30,21,25,.86)}
@@ -25,7 +26,7 @@
 .quilt,.board{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:3px;grid-auto-flow:dense}
 .quilt{position:absolute;z-index:-2;right:0;top:0;bottom:0;width:min(62vw,900px);padding:3px;background:#C9B9A4}
 .quilt i,.board i{position:relative;display:block;min-height:40px}
-.quilt i b,.board i b{position:absolute;left:10px;bottom:8px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.55)}
+.quilt i b,.board i b{position:absolute;left:10px;bottom:8px;font:500 12px/1 var(--sans);letter-spacing:.1em;color:rgba(255,255,255,.55)}
 .quilt i::after,.board i::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(255,255,255,.22)}
 .c1{background:var(--jaju)}.c2{background:var(--chija)}.c3{background:var(--jjok)}.c4{background:var(--pink)}.c5{background:var(--mumyeong)}.c6{background:var(--ssuk)}
 .c4 b,.c5 b{color:rgba(30,21,25,.45)!important}.c4::after,.c5::after{border-color:rgba(30,21,25,.18)!important}
@@ -107,3 +108,49 @@ footer{background:#140E11}
 
 .board i:last-child{grid-column:span 2}
 .knot-big{margin:0 0 52px}
+
+/* 2026-12-18 검수: 제목 글꼴(고운바탕), 사진 조각, 보도 사진 */
+.h2,.nw-hero h1,.nw-epi h2{letter-spacing:-.01em}
+.nw-hero h1{font-weight:400}
+.quilt i.ph{overflow:hidden}
+.quilt i.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.9);mix-blend-mode:luminosity;opacity:.78}
+.quilt i.ph.c3 img,.quilt i.ph.c1 img{mix-blend-mode:luminosity}
+.quilt i.ph::before{content:"";position:absolute;inset:0;background:inherit;mix-blend-mode:multiply;opacity:.55;z-index:1}
+.quilt i.ph b,.quilt i.ph::after{z-index:2}
+.nw-fig{margin:56px 0 0}
+.nw-fig img{display:block;width:100%;height:auto;border:4px solid var(--hanji-3);background:var(--hanji-3)}
+.dark .nw-fig img{border-color:#3A2C32;background:#3A2C32}
+.nw-fig.wide img{aspect-ratio:16/8;object-fit:cover}
+.nw-fig figcaption{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:62em}
+.dark .nw-fig figcaption{color:var(--on-night-2)}
+.nw-fig figcaption b{font-family:var(--serif);font-weight:400;color:var(--jaju);margin-right:6px}
+.dark .nw-fig figcaption b{color:var(--brass-2)}
+.nw-fig figcaption span{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.nw-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.nw-pair .nw-fig img{aspect-ratio:3/2;object-fit:cover}
+.flow li.blank{background:repeating-linear-gradient(135deg,rgba(122,53,84,.05) 0 10px,transparent 10px 20px);outline:1px dashed rgba(122,53,84,.35);outline-offset:-1px}
+.flow li.blank b{font-size:16px;letter-spacing:.04em}
+.flow li.blank span{color:var(--ink-2)}
+.scenes figure.ph{margin:0 0 18px;aspect-ratio:16/10;overflow:hidden;background:#3A2C32;position:relative}
+.scenes figure.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
+.scenes figure.ph.empty{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:3px;background:#C9B9A4}
+.scenes figure.ph.empty i{display:block;opacity:.85}
+.scenes figure.ph.empty em{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-style:normal;font-size:12.5px;color:#F2EBE4;background:linear-gradient(0deg,rgba(30,21,25,.85),rgba(30,21,25,0))}
+.scenes li{border-top:0;padding-top:0}
+.scenes b{display:block;border-top:2px solid var(--brass-2);padding-top:14px}
+@media (max-width:760px){
+  .nw-pair{grid-template-columns:1fr;gap:20px}
+  .nw-fig{margin-top:40px}
+  .nw-fig.wide img{aspect-ratio:4/3}
+  .quilt i.ph img{opacity:.6}
+}
+.nw-fig.natural{max-width:760px}
+.nw-fig.natural img{aspect-ratio:auto}
+@media (max-width:760px){.nw-hero .kicker{font-size:12px}}
+
+/* 2026-12-18 2차: 언론사 표시가 있는 사진은 자르지 않고 원본 비율 그대로 */
+.scenes figure.ph.full{aspect-ratio:auto;background:none}
+.scenes figure.ph.full img{height:auto}
+.h2,.nw-hero h1,.nw-epi h2,.track h3,.handover dd{font-weight:400}
+
+.nw-fig.wide{max-width:960px}
