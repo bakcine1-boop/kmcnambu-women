@@ -83,12 +83,13 @@
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
-  /* countdown to 2027-10-31 (KST) */
+  /* 130주년까지 남은 날: 한국 시간 자정 기준 날짜 차이 */
   const dd = $('#dday');
   if (dd) {
-    const target = new Date('2027-10-31T00:00:00+09:00').getTime();
-    const days = Math.ceil((target - Date.now()) / 86400000);
-    dd.firstChild.nodeValue = days > 0 ? days : (days === 0 ? 'D-Day' : '130');
-    const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '여선교회 창립 130주년을 맞았습니다';
+    const k = new Date(Date.now() + 9 * 3600e3);
+    const today0 = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+    const days = Math.round((Date.UTC(2027, 9, 31) - today0) / 864e5);
+    if (days > 0) dd.textContent = days;
+    else dd.parentNode.textContent = '여선교회는 2027년 10월 31일 창립 130주년을 맞았습니다.';
   }
 })();

@@ -39,3 +39,47 @@
   pcs.forEach(p => p.addEventListener('click', () => show(p.dataset.k)));
   show('대전서남');
 })();
+
+/* 조각 잇기: 일곱 조각을 일어난 차례대로 */
+(() => {
+  const seam = document.getElementById('seam'), box = document.getElementById('scraps');
+  if (!seam || !box) return;
+  const msg = document.getElementById('sewMsg'), re = document.getElementById('sewRe');
+  const P = [
+    ['1897', '정동교회 조이스회, 여선교회의 시작', '#7A2E4A'],
+    ['1953', '대전중앙교회에서 ‘여선교회’ 이름을 다시 결의', '#B07A2A'],
+    ['2020. 8.', '제16회 선교대회, 힐탑교회 ‘다시 뜨겁게 감사’', '#2F4A6B'],
+    ['2020. 11.', '은퇴 여교역자 안식관 엘가온 개관', '#9C6B7A'],
+    ['2024. 4.', '제18회 선교대회 ‘그대, 선교의 딸!’', '#5B6B45'],
+    ['2026. 11.', '제27회 정기총회, 김홍신 회장 선출', '#7A2E4A'],
+    ['2027. 10. 31.', '여선교회 창립 130주년', '#B07A2A']
+  ];
+  let next = 0;
+  const hint = i => `아직이에요. 이 조각은 ${P[i][0]}의 일입니다. 더 오래된 조각이 남아 있어요.`;
+  function deal() {
+    seam.innerHTML = ''; box.innerHTML = ''; next = 0;
+    msg.textContent = '가장 오래된 조각부터 골라 보세요.';
+    const order = P.map((_, i) => i).sort(() => Math.random() - .5);
+    order.forEach(i => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'scrap'; b.textContent = P[i][1];
+      b.addEventListener('click', () => {
+        if (i === next) {
+          const li = document.createElement('li');
+          li.style.background = P[i][2];
+          li.innerHTML = `<b>${P[i][0]}</b><span>${P[i][1]}</span>`;
+          seam.appendChild(li); b.remove(); next++;
+          msg.textContent = next === P.length
+            ? '일곱 조각이 한 줄로 이어졌습니다. 130년의 보자기가 이렇게 지어집니다.'
+            : `${P[i][0]}, 맞았습니다. 다음 조각을 골라 보세요.`;
+        } else {
+          b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+          msg.textContent = hint(i);
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+  re.addEventListener('click', deal);
+  deal();
+})();
